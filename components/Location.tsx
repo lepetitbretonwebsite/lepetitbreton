@@ -19,7 +19,7 @@ const todayIndex = () => {
   return d === 0 ? 6 : d - 1;
 };
 
-export default function Location() {
+export default function Location({ onOpenReservation }: { onOpenReservation: () => void }) {
   const today = todayIndex();
 
   return (
@@ -130,13 +130,13 @@ export default function Location() {
                 <Phone className="w-4 h-4" />
                 09 84 69 16 21
               </a>
-              <a
-                href="#top"
+              <button
+                onClick={onOpenReservation}
                 className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-butter text-navy font-medium hover:bg-butter-light transition-colors cursor-pointer shadow-card"
               >
                 <Calendar className="w-4 h-4" />
                 Réserver
-              </a>
+              </button>
             </div>
 
             <a

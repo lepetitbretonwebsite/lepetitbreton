@@ -1,25 +1,13 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import MenuSection from "@/components/Menu";
-import Gallery from "@/components/Gallery";
-import Location from "@/components/Location";
-import Reviews from "@/components/Reviews";
-import Footer from "@/components/Footer";
+import HomeClient from "@/components/HomeClient";
+import { getGoogleRating } from "@/lib/google-places";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { rating, reviewCount } = await getGoogleRating();
+
   return (
     <main className="relative">
-      <Navbar />
-      <Hero />
-      <About />
-      <MenuSection />
-      <Gallery />
-      <Reviews />
-      <Location />
-      <Footer />
+      <HomeClient googleRating={rating} googleReviewCount={reviewCount} />
 
-      {/* JSON-LD structured data for SEO */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -36,12 +24,12 @@ export default function HomePage() {
               postalCode: "75015",
               addressCountry: "FR",
             },
-            telephone: "+33145000000",
+            telephone: "+33984691621",
             url: "https://lepetitbreton.fr",
             aggregateRating: {
               "@type": "AggregateRating",
-              ratingValue: "4.9",
-              reviewCount: "105",
+              ratingValue: String(rating),
+              reviewCount: String(reviewCount),
             },
             openingHoursSpecification: [
               {

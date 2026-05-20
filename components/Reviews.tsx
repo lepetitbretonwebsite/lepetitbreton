@@ -1,10 +1,25 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Quote, Star, MapPin } from "lucide-react";
 import { reviews } from "@/lib/data";
 
-export default function Reviews() {
+const fiveStarReviews = reviews.filter((r) => r.rating === 5);
+
+interface ReviewsProps {
+  rating?: number;
+  reviewCount?: number;
+}
+
+export default function Reviews({ rating = 4.9, reviewCount = 105 }: ReviewsProps) {
+  const dailyReviews = useMemo(() => {
+    const d = new Date();
+    const seed = d.getFullYear() * 500 + d.getMonth() * 31 + d.getDate();
+    const offset = seed % fiveStarReviews.length;
+    return [...fiveStarReviews.slice(offset), ...fiveStarReviews.slice(0, offset)];
+  }, []);
+
   return (
     <section
       id="reviews"
@@ -34,15 +49,15 @@ export default function Reviews() {
                 />
               ))}
             </div>
-            <span className="text-2xl font-display text-cream">4,9</span>
+            <span className="text-2xl font-display text-cream">{rating.toFixed(1).replace(".", ",")}</span>
             <span className="text-cream/60 text-sm tracking-wide">
-              sur 105 avis Google
+              sur {reviewCount} avis Google
             </span>
           </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          {reviews.map((r, i) => (
+          {dailyReviews.map((r, i) => (
             <motion.article
               key={r.name}
               initial={{ opacity: 0, y: 30 }}

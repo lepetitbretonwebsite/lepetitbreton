@@ -12,7 +12,7 @@ const links = [
   { href: "#location", label: "Nous trouver" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenReservation }: { onOpenReservation: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -68,13 +68,13 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="tel:+33984691621"
+          <button
+            onClick={onOpenReservation}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy text-cream text-sm font-medium hover:bg-rustic transition-colors cursor-pointer shadow-card"
           >
             <Phone className="w-4 h-4" strokeWidth={2} />
             Réserver
-          </a>
+          </button>
         </nav>
 
         <button
@@ -129,17 +129,17 @@ export default function Navbar() {
                   {l.label}
                 </motion.a>
               ))}
-              <motion.a
+              <motion.button
                 variants={{
                   hidden: { opacity: 0, x: -16 },
                   visible: { opacity: 1, x: 0 },
                 }}
-                href="tel:+33984691621"
+                onClick={() => { setOpen(false); onOpenReservation(); }}
                 className="mt-8 inline-flex items-center justify-center gap-2 py-4 rounded-full bg-butter text-navy font-medium hover:bg-butter-light transition-colors cursor-pointer"
               >
                 <Phone className="w-5 h-5" />
-                09 84 69 16 21
-              </motion.a>
+                Réserver une table
+              </motion.button>
             </motion.nav>
           </motion.div>
         )}
