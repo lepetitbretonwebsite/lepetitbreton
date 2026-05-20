@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, MapPin, Phone, Mail, Calendar } from "lucide-react";
+import { Clock, MapPin, Phone, Mail, Calendar, Instagram } from "lucide-react";
 
 const hours = [
   { day: "Lundi", time: "10h00 – 23h00" },
@@ -141,10 +141,20 @@ export default function Location() {
 
             <a
               href="mailto:bonjour@lepetitbreton.fr"
-              className="inline-flex items-center gap-2 text-chocolate/70 hover:text-rustic transition-colors text-sm group cursor-pointer"
+              className="inline-flex items-center gap-2 text-chocolate/70 hover:text-rustic transition-colors text-sm cursor-pointer"
             >
               <Mail className="w-4 h-4" />
               bonjour@lepetitbreton.fr
+            </a>
+
+            <a
+              href="https://www.instagram.com/le_petit_breton_paris15/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-chocolate/70 hover:text-rustic transition-colors text-sm cursor-pointer"
+            >
+              <Instagram className="w-4 h-4" />
+              @le_petit_breton_paris15
             </a>
           </motion.div>
         </div>
