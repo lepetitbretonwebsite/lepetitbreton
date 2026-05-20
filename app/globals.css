@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f6f1e7;
+  --beige: #e9ddc8;
+  --navy: #1e2a44;
+  --chocolate: #3b2f2f;
+  --butter: #d6a84f;
+  --rustic: #8b2e2e;
+  --charcoal: #1c1c1c;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-feature-settings: "ss01", "cv01", "cv11";
+}
+
+::selection {
+  background-color: rgba(214, 168, 79, 0.35);
+  color: var(--chocolate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.divider-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--butter);
+  font-family: var(--font-cormorant), serif;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.divider-ornament::before,
+.divider-ornament::after {
+  content: "";
+  height: 1px;
+  width: 2.5rem;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+.menu-dot-leader {
+  flex: 1;
+  margin: 0 0.75rem;
+  border-bottom: 1px dotted rgba(59, 47, 47, 0.3);
+  position: relative;
+  top: -0.4rem;
+}
+
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Breton flag micro-strip */
+.breton-strip {
+  background: repeating-linear-gradient(
+    to bottom,
+    #1e2a44 0 8px,
+    #f6f1e7 8px 16px
+  );
+}
